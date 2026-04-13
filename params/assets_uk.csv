@@ -1,0 +1,21 @@
+# UK Asset Configuration File
+# ============================================================
+# Same structure as assets_us.csv. See that file for full column documentation.
+#
+# UK-specific notes:
+#   - FTSE 100 replaces S&P 500 as large cap
+#   - FTSE 250 replaces Russell 2000 as small cap
+#   - MSCI Europe ex-UK (IMEU.L) replaces MSCI EAFE as international
+#   - Aggressive blend retained (global in nature)
+#   - Gilt ETF (IGLT.L) used for intermediate government bonds
+#   - UK IG corporate bond ETF (SLXX.L) used for long term corporate
+#   - Money market tracks SONIA (UK overnight rate)
+#
+asset_id,asset_name,asset_type,tickers,weights,target_duration,credit_quality,sigma_override,div_yield_override,hist_lookback_years
+UK_FTSE100,UK Large Cap FTSE 100,equity,^FTSE,1.0,,,,, 10
+UK_FTSE250,UK Mid Cap FTSE 250,equity,^FTMC,1.0,,,,, 10
+UK_EUROPE,European Large Cap MSCI Europe ex-UK,equity,IMEU.L,1.0,,,,, 10
+AGG_EQUITY,Aggressive Equity Blend,equity,^IXIC|^HSI|EEM,0.333|0.333|0.334,,,,, 10
+UK_INT_GILT,Intermediate UK Gilts 5-7yr,govt_bond,,1.0,6.0,,,,
+UK_LT_CORP,Long Term UK Corporate Bonds 10-15yr,corp_bond,,1.0,12.0,NAIC_2,,,
+UK_MONEY_MKT,UK Money Market,money_market,,1.0,,,0.001,0.0,

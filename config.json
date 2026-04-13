@@ -1,0 +1,62 @@
+{
+  "_documentation": {
+    "description": "Main configuration file for the Risk-Neutral Economic Scenario Generator (ESG).",
+    "country": "US or UK. Controls which asset set, yield curve source, and parameter files are used.",
+    "projection_years": "Number of years to project forward. Maximum recommended: 70.",
+    "frequency": "Output frequency: 'monthly' (12 steps/year) or 'annual' (1 step/year). Both are always generated from the same simulation.",
+    "num_scenarios": "Number of Monte Carlo scenarios. 10000 is standard for actuarial use.",
+    "random_seed": "Integer seed for reproducibility. Set to null for a fresh random run each time.",
+    "output_dir": "Directory where output files will be written. Created if it does not exist.",
+    "output_format": "List of output formats. Supported: 'parquet', 'csv'. Parquet is recommended for large runs.",
+    "params_dir": "Directory containing all parameter files.",
+    "yield_curve_output_tenors": "Maturities (in years) at which to output zero coupon yields and bond prices at each time step."
+  },
+
+  "country": "US",
+  "projection_years": 70,
+  "frequency": "monthly",
+  "num_scenarios": 10000,
+  "random_seed": 42,
+  "output_dir": "./output",
+  "output_format": ["parquet", "csv"],
+  "params_dir": "./params",
+
+  "hull_white": {
+    "_documentation": {
+      "calibrate_from_market": "If true, fetches the current yield curve from FRED (US) or BoE (UK) and fits theta(t) automatically. Hull-White a and sigma are always taken from the params file.",
+      "us_params_file": "Path to US Hull-White parameters JSON.",
+      "uk_params_file": "Path to UK Hull-White parameters JSON."
+    },
+    "calibrate_from_market": true,
+    "us_params_file": "params/us_hw_params.json",
+    "uk_params_file": "params/uk_hw_params.json"
+  },
+
+  "equity": {
+    "_documentation": {
+      "hist_lookback_years": "Years of historical data to use when estimating volatility and dividend yield (Option A). Used only when sigma_override or div_yield_override are blank in the assets CSV.",
+      "us_assets_file": "Path to US asset configuration CSV.",
+      "uk_assets_file": "Path to UK asset configuration CSV.",
+      "us_equity_params_file": "Path to US stochastic volatility parameters CSV.",
+      "uk_equity_params_file": "Path to UK stochastic volatility parameters CSV."
+    },
+    "hist_lookback_years": 10,
+    "us_assets_file": "params/assets_us.csv",
+    "uk_assets_file": "params/assets_uk.csv",
+    "us_equity_params_file": "params/us_equity_params.csv",
+    "uk_equity_params_file": "params/uk_equity_params.csv"
+  },
+
+  "correlation": {
+    "_documentation": {
+      "us_matrix_file": "Path to the 12x12 US correlation matrix CSV (11 AAA equity/bond factors + 1 interest rate factor).",
+      "uk_matrix_file": "Path to the 12x12 UK correlation matrix CSV."
+    },
+    "us_matrix_file": "params/us_correlation_matrix.csv",
+    "uk_matrix_file": "params/uk_correlation_matrix.csv"
+  },
+
+  "credit_spreads_file": "params/credit_spreads.json",
+
+  "yield_curve_output_tenors": [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30]
+}

@@ -1,0 +1,39 @@
+# UK Correlation Matrix — 12 Factors
+# ============================================================
+# Same structure as us_correlation_matrix.csv. See that file for full documentation.
+#
+# Starting point: AAA US matrix adapted for UK markets.
+# Key differences from US matrix:
+#   - UK equities (FTSE 100, FTSE 250) have slightly lower cross-correlations
+#     with global equities than US large cap, reflecting lower US tech weighting
+#   - UK gilt returns have similarly strong negative correlation with interest rate
+#   - UK corporate bond spreads behave similarly to US
+#   - Leverage effect (vol/return correlation) is similar for UK equities
+#
+# FACTOR ORDER:
+#   1.  UK_LV  : UK Large Cap (FTSE 100) Log-Volatility
+#   2.  UK_LR  : UK Large Cap (FTSE 100) Log-Return
+#   3.  MC_LV  : UK Mid Cap (FTSE 250) Log-Volatility
+#   4.  MC_LR  : UK Mid Cap (FTSE 250) Log-Return
+#   5.  EU_LV  : European (MSCI Europe ex-UK) Log-Volatility
+#   6.  EU_LR  : European (MSCI Europe ex-UK) Log-Return
+#   7.  AG_LV  : Aggressive Blend Log-Volatility
+#   8.  AG_LR  : Aggressive Blend Log-Return
+#   9.  MM_R   : Money Market Return
+#   10. IG_R   : Intermediate UK Gilt Return
+#   11. LC_R   : Long Term UK Corporate Bond Return
+#   12. IR     : Interest Rate (Hull-White short rate innovation)
+#
+factor,UK_LV,UK_LR,MC_LV,MC_LR,EU_LV,EU_LR,AG_LV,AG_LR,MM_R,IG_R,LC_R,IR
+UK_LV,1.0000,-0.3800,0.8000,-0.2000,0.7500,-0.1800,0.7000,-0.1500,0.0000,-0.1300,-0.0900,0.0900
+UK_LR,-0.3800,1.0000,-0.1800,0.8000,-0.1800,0.7500,-0.1500,0.7500,0.0400,-0.1400,-0.0900,-0.0900
+MC_LV,0.8000,-0.1800,1.0000,-0.3500,0.7000,-0.1500,0.7000,-0.1500,0.0000,-0.1100,-0.0800,0.0800
+MC_LR,-0.2000,0.8000,-0.3500,1.0000,-0.1500,0.7000,-0.1500,0.7200,0.0400,-0.1200,-0.0800,-0.0800
+EU_LV,0.7500,-0.1800,0.7000,-0.1500,1.0000,-0.3500,0.7500,-0.1500,0.0000,-0.1000,-0.0700,0.0800
+EU_LR,-0.1800,0.7500,-0.1500,0.7000,-0.3500,1.0000,-0.1500,0.7500,0.0300,-0.1100,-0.0800,-0.0800
+AG_LV,0.7000,-0.1500,0.7000,-0.1500,0.7500,-0.1500,1.0000,-0.3000,0.0000,-0.0800,-0.0600,0.0700
+AG_LR,-0.1500,0.7500,-0.1500,0.7200,-0.1500,0.7500,-0.3000,1.0000,0.0300,-0.1000,-0.0700,-0.0700
+MM_R,0.0000,0.0400,0.0000,0.0400,0.0000,0.0300,0.0000,0.0300,1.0000,0.3000,0.2000,0.6000
+IG_R,-0.1300,-0.1400,-0.1100,-0.1200,-0.1000,-0.1100,-0.0800,-0.1000,0.3000,1.0000,0.6000,-0.8500
+LC_R,-0.0900,-0.0900,-0.0800,-0.0800,-0.0700,-0.0800,-0.0600,-0.0700,0.2000,0.6000,1.0000,-0.7500
+IR,0.0900,-0.0900,0.0800,-0.0800,0.0800,-0.0800,0.0700,-0.0700,0.6000,-0.8500,-0.7500,1.0000

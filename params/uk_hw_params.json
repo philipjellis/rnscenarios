@@ -1,0 +1,13 @@
+{
+  "_documentation": {
+    "description": "Hull-White one-factor model parameters for UK (SONIA/Gilt) calibration.",
+    "model": "dr(t) = (theta(t) - a*r(t)) dt + sigma * dW(t)",
+    "a": "Mean reversion speed (per year). Controls how quickly the short rate reverts to its long-run level.",
+    "sigma": "Volatility of the short rate (per year, in rate units e.g. 0.01 = 1%).",
+    "theta_t": "Time-dependent drift function fitted automatically to the BoE yield curve at runtime.",
+    "calibration_notes": "a and sigma should be reviewed periodically. UK gilt market has historically shown slightly lower short-rate volatility than USD but similar mean reversion characteristics.",
+    "typical_uk_values": "a in [0.03, 0.10], sigma in [0.007, 0.018] for GBP rates in normal environments."
+  },
+  "a": 0.05,
+  "sigma": 0.010
+}

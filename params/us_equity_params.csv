@@ -1,0 +1,44 @@
+# US Equity Stochastic Volatility Parameters
+# ============================================================
+# Based on the American Academy of Actuaries (AAA) Economic Scenario Generator
+# parameters as published in "Recommended Approach for Setting Regulatory
+# Risk-Based Capital Requirements for Variable Annuities and Similar Products"
+# (American Academy of Actuaries, 2008, with subsequent updates).
+#
+# Source: https://www.actuary.org/content/economic-scenario-generators
+# NOTE: Verify these values against the most current AAA published parameters.
+#
+# MODEL (per asset, monthly time steps, dt = 1/12):
+#   Log-volatility process:
+#     v(t+dt) = v(t) + kappa * (mu_v - v(t)) * dt + xi * sqrt(dt) * Z_v
+#   where v(t) = ln(annualised_volatility(t))
+#
+#   Log-return process (risk-neutral):
+#     ln(S(t+dt)/S(t)) = (r(t) - div_yield - 0.5*exp(2*v(t))) * dt
+#                        + exp(v(t)) * sqrt(dt) * Z_s
+#   where r(t) is the Hull-White short rate at time t.
+#   Correlation between Z_v and Z_s = rho (the leverage effect, typically negative).
+#
+# COLUMNS:
+#   asset_id      : Must match asset_id in assets_us.csv. Only equity assets are listed here.
+#   kappa         : Mean reversion speed of log-volatility (per year). Controls how quickly
+#                   volatility reverts after a shock. AAA typical range: 10 to 40.
+#   mu_v          : Long-run mean of log-volatility = ln(long_run_annual_vol).
+#                   e.g. mu_v = ln(0.15) = -1.897 means long-run vol of 15% per year.
+#   xi            : Volatility of log-volatility (vol-of-vol, per year).
+#                   Controls fat tails and clustering. AAA typical range: 1.0 to 2.5.
+#   rho           : Correlation between log-vol shock and log-return shock.
+#                   Negative = leverage effect (vol spikes when market falls).
+#                   Note: this correlation also appears in the full correlation matrix.
+#                   The value here MUST match the corresponding cell in the correlation matrix.
+#   v0            : Initial log-volatility = ln(initial_annual_vol).
+#                   Set to mu_v to start at the long-run equilibrium.
+#                   Override to set a specific starting volatility level.
+#   div_yield     : Annual dividend yield used in risk-neutral drift. Applied only if
+#                   div_yield_override is blank in assets_us.csv AND hist estimation is off.
+#
+asset_id,kappa,mu_v,xi,rho,v0,div_yield
+US_SP500,11.35,-2.009,0.3213,-0.4040,-2.009,0.020
+US_RUSSELL2000,12.50,-2.140,0.3800,-0.3500,-2.140,0.010
+FOREIGN_EAFE,10.00,-2.085,0.3500,-0.3500,-2.085,0.025
+AGG_EQUITY,14.00,-2.370,0.4200,-0.3000,-2.370,0.005

@@ -1,0 +1,42 @@
+{
+  "_documentation": {
+    "description": "Credit spreads (in basis points) applied to corporate bond portfolio yields above the government curve. These are used to set the coupon rate and yield for the Long Term Corporate Bond portfolio only. The spread increases expected return and is constant over the simulation (deterministic spread assumption).",
+    "source": "Based on NAIC (National Association of Insurance Commissioners) Investment Risk-Based Capital tables. Spreads represent investment-grade corporate bond spreads over comparable government bonds.",
+    "usage": "The 'default' spread is applied unless a specific credit_quality is set in the asset config CSV. Spreads are in BASIS POINTS (1 bp = 0.01%).",
+    "naic_quality_designations": {
+      "NAIC_1": "Highest quality (equiv. AAA/AA). Lowest spread.",
+      "NAIC_2": "High quality (equiv. A/BBB+). Standard IG spread.",
+      "NAIC_3": "Medium quality (equiv. BBB). Higher spread.",
+      "NAIC_4": "Below investment grade (equiv. BB). Significant spread.",
+      "NAIC_5": "Speculative (equiv. B). High spread.",
+      "NAIC_6": "In or near default. Very high spread."
+    },
+    "uk_note": "UK spreads are set equal to US spreads as a starting approximation. UK investment-grade corporate bond spreads have historically been within 20-30bp of US equivalents for comparable maturities and credit quality. Adjust as needed."
+  },
+  "us": {
+    "long_term_corporate": {
+      "default_quality": "NAIC_2",
+      "spreads_bps": {
+        "NAIC_1": 80,
+        "NAIC_2": 130,
+        "NAIC_3": 200,
+        "NAIC_4": 350,
+        "NAIC_5": 550,
+        "NAIC_6": 900
+      }
+    }
+  },
+  "uk": {
+    "long_term_corporate": {
+      "default_quality": "NAIC_2",
+      "spreads_bps": {
+        "NAIC_1": 80,
+        "NAIC_2": 130,
+        "NAIC_3": 200,
+        "NAIC_4": 350,
+        "NAIC_5": 550,
+        "NAIC_6": 900
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# US Asset Configuration File
+# ============================================================
+# Each row defines one asset class to be simulated.
+#
+# COLUMNS:
+#   asset_id          : Short identifier used as the output filename (e.g. US_SP500 -> US_SP500.parquet)
+#   asset_name        : Human-readable label (for reporting only)
+#   asset_type        : One of: equity, govt_bond, corp_bond, money_market
+#                         equity      -> Stochastic vol GBM, drift = r(t) - div_yield
+#                         govt_bond   -> Duration-based return derived from HW yield curve
+#                         corp_bond   -> Duration-based return + credit spread from credit_spreads.json
+#                         money_market-> Accumulates at simulated short rate r(t)
+#   tickers           : yfinance ticker(s). Pipe-separated for blended assets. Leave blank for money_market.
+#   weights           : Blend weights, pipe-separated, must sum to 1.0. Leave 1.0 for single-ticker assets.
+#   target_duration   : Target duration in years. Used for govt_bond and corp_bond only. Leave blank for equity/money_market.
+#   credit_quality    : NAIC quality designation (NAIC_1 to NAIC_6). Used for corp_bond only.
+#   sigma_override    : Annual equity volatility (e.g. 0.15 = 15%). Leave blank to estimate from historical data.
+#   div_yield_override: Annual dividend yield (e.g. 0.02 = 2%). Leave blank to estimate from historical data.
+#   hist_lookback_years: Years of history to use for estimation. Overrides the global setting in config.json.
+#
+# NOTE: The stochastic volatility model parameters (mean reversion speed, vol-of-vol, etc.)
+#       are in us_equity_params.csv. The sigma_override here sets the INITIAL volatility level only.
+#
+asset_id,asset_name,asset_type,tickers,weights,target_duration,credit_quality,sigma_override,div_yield_override,hist_lookback_years
+US_SP500,US Large Cap S&P500,equity,^GSPC,1.0,,,, ,10
+US_RUSSELL2000,US Small Cap Russell 2000,equity,^RUT,1.0,,,,, 10
+FOREIGN_EAFE,Foreign Large Cap MSCI EAFE,equity,EFA,1.0,,,,, 10
+AGG_EQUITY,Aggressive Equity Blend,equity,^IXIC|^HSI|EEM,0.333|0.333|0.334,,,,, 10
+INT_GOVT_BOND,Intermediate Government Bonds 5-7yr,govt_bond,,1.0,6.0,,,,
+LT_CORP_BOND,Long Term Corporate Bonds 10-15yr,corp_bond,,1.0,12.0,NAIC_2,,,
+MONEY_MARKET,Money Market,money_market,,1.0,,,0.001,0.0,

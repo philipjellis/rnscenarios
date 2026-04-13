@@ -1,0 +1,20 @@
+# Risk-Neutral Economic Scenario Generator
+# Python dependencies
+#
+# Install with: pip install -r requirements.txt
+#
+# Core scientific computing
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Market data
+yfinance>=0.2.30          # Equity index historical data (Yahoo Finance)
+fredapi>=0.5.0            # US yield curve data (Federal Reserve Economic Data)
+requests>=2.28            # UK yield curve data (Bank of England API)
+
+# Output formats
+pyarrow>=12.0             # Parquet file support (required by pandas for parquet I/O)
+
+# Optional: faster parquet writer (can use instead of pyarrow)
+# fastparquet>=2023.1

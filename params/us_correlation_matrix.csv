@@ -1,0 +1,48 @@
+# US Correlation Matrix — 12 Factors
+# ============================================================
+# Source: Based on the American Academy of Actuaries (AAA) ESG correlation matrix
+# (11 factors) augmented with one interest rate factor (IR).
+# AAA source: https://www.actuary.org/content/economic-scenario-generators
+#
+# The matrix must be symmetric and positive semi-definite.
+# All diagonal entries must equal 1.0.
+# Edit off-diagonal entries to change asset correlations.
+# After editing, verify positive semi-definiteness (all eigenvalues >= 0).
+# The simulation code will warn you if the matrix is not valid.
+#
+# FACTOR ORDER (rows and columns must match this order):
+#   1.  US_LV  : US Large Cap (S&P500) Log-Volatility
+#   2.  US_LR  : US Large Cap (S&P500) Log-Return
+#   3.  IL_LV  : International (MSCI EAFE) Log-Volatility
+#   4.  IL_LR  : International (MSCI EAFE) Log-Return
+#   5.  SC_LV  : Small Cap (Russell 2000) Log-Volatility
+#   6.  SC_LR  : Small Cap (Russell 2000) Log-Return
+#   7.  AG_LV  : Aggressive Blend Log-Volatility
+#   8.  AG_LR  : Aggressive Blend Log-Return
+#   9.  MM_R   : Money Market Return
+#   10. IG_R   : Intermediate Government Bond Return
+#   11. LC_R   : Long Term Corporate Bond Return
+#   12. IR     : Interest Rate (Hull-White short rate innovation)
+#
+# KEY RELATIONSHIPS:
+#   - Diagonal (1.0): each factor is perfectly correlated with itself
+#   - US_LV/US_LR (-0.4040): leverage effect - vol rises when market falls
+#   - Cross-equity log-return correlations (0.70-0.90): global equity co-movement
+#   - Cross-vol correlations (0.70-0.85): volatility regimes are globally synchronised
+#   - Equity/bond correlations (-0.10 to -0.20): flight-to-quality effect
+#   - IR/equity returns (-0.05 to -0.15): rising rates mildly negative for equities
+#   - IR/bond returns (-0.80 to -0.95): rising rates strongly negative for bond prices
+#
+factor,US_LV,US_LR,IL_LV,IL_LR,SC_LV,SC_LR,AG_LV,AG_LR,MM_R,IG_R,LC_R,IR
+US_LV,1.0000,-0.4040,0.8000,-0.2000,0.8000,-0.2000,0.7500,-0.1500,0.0000,-0.1500,-0.1000,0.1000
+US_LR,-0.4040,1.0000,-0.2000,0.7500,-0.2000,0.8500,-0.1500,0.7800,0.0500,-0.1500,-0.1000,-0.1000
+IL_LV,0.8000,-0.2000,1.0000,-0.3500,0.7500,-0.1500,0.7500,-0.1500,0.0000,-0.1000,-0.0800,0.0800
+IL_LR,-0.2000,0.7500,-0.3500,1.0000,-0.1500,0.7000,-0.1500,0.7500,0.0300,-0.1200,-0.0800,-0.0800
+SC_LV,0.8000,-0.2000,0.7500,-0.1500,1.0000,-0.3500,0.7500,-0.1500,0.0000,-0.1200,-0.0900,0.0900
+SC_LR,-0.2000,0.8500,-0.1500,0.7000,-0.3500,1.0000,-0.1500,0.7500,0.0400,-0.1300,-0.0900,-0.0900
+AG_LV,0.7500,-0.1500,0.7500,-0.1500,0.7500,-0.1500,1.0000,-0.3000,0.0000,-0.0800,-0.0600,0.0700
+AG_LR,-0.1500,0.7800,-0.1500,0.7500,-0.1500,0.7500,-0.3000,1.0000,0.0300,-0.1000,-0.0700,-0.0700
+MM_R,0.0000,0.0500,0.0000,0.0300,0.0000,0.0400,0.0000,0.0300,1.0000,0.3000,0.2000,0.6000
+IG_R,-0.1500,-0.1500,-0.1000,-0.1200,-0.1200,-0.1300,-0.0800,-0.1000,0.3000,1.0000,0.6000,-0.8500
+LC_R,-0.1000,-0.1000,-0.0800,-0.0800,-0.0900,-0.0900,-0.0600,-0.0700,0.2000,0.6000,1.0000,-0.7500
+IR,0.1000,-0.1000,0.0800,-0.0800,0.0900,-0.0900,0.0700,-0.0700,0.6000,-0.8500,-0.7500,1.0000

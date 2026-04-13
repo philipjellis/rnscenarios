@@ -1,0 +1,20 @@
+# UK Equity Stochastic Volatility Parameters
+# ============================================================
+# Same structure as us_equity_params.csv. See that file for full documentation.
+#
+# Starting point: AAA parameters adapted for UK equity markets.
+# UK equities have broadly similar volatility characteristics to US, with
+# FTSE 100 historically showing slightly lower vol than S&P 500 due to
+# sector composition (more financials, energy, consumer staples).
+#
+# FTSE 250 (mid cap) shows higher vol than FTSE 100, comparable to Russell 2000.
+# European equities similar to MSCI EAFE parameters.
+# Aggressive blend is global and unchanged from US version.
+#
+# Adjust these values based on your own analysis of UK market history.
+#
+asset_id,kappa,mu_v,xi,rho,v0,div_yield
+UK_FTSE100,11.00,-2.079,0.3000,-0.3800,-2.079,0.035
+UK_FTSE250,12.00,-2.040,0.3600,-0.3500,-2.040,0.025
+UK_EUROPE,10.00,-2.085,0.3500,-0.3500,-2.085,0.025
+AGG_EQUITY,14.00,-2.370,0.4200,-0.3000,-2.370,0.005
